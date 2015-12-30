@@ -108,10 +108,11 @@ There is no limit to the number of commands allowed. It is perfectly acceptable 
 
 There are six expected interactions when synchronizing between client and server. Three are for text content, three are for numeric/enum content. When there is a disagreement noticed between the client and the server (e.g. due to memory corruption), the server always wins. The reason is that if there are 100 collaborators, the innocent 99 should not suffer data-loss if there is one bad client. A potential future improvement would be to detect cases where there is only one client, and let that client win.
 
-Type	Client	Server	Comments
-Text, no error	d:	d:	Merge changes gently.
-Number, no error	D:	D:	Overwrite latest content.
-Text, server error	d:	R:	Overwrite client.
-Number, server error	D:	R:	Overwrite client.
-Text, client error	r:	d:	Overwrite client.
-Number, client error	R:	D:	Overwrite client.
+| Type | Client | Server | Comments |
+| -------- | ----- | ---- | --- |
+| Text, no error | d: | d: | Merge changes gently. |
+| Number, no error | D: | D: | Overwrite latest content. |
+| Text, server error | d: | R: | Overwrite client. |
+| Number, server error | D: | R: | Overwrite client. |
+| Text, client error | r: | d: | Overwrite client. |
+| Number, client error | R: | D: | Overwrite client. |
